@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Jellyfin.Plugin.MediaUpload/Jellyfin.Plugin.MediaUpload.csproj" />
+  <Project Path="Jellyfin.Plugin.MediaUpload.Tests/Jellyfin.Plugin.MediaUpload.Tests.csproj" />
+  <Project Path="Jellyfin.Plugin.MediaUpload.IntegrationTests/Jellyfin.Plugin.MediaUpload.IntegrationTests.csproj" />
+  <Project Path="Jellyfin.Plugin.MediaUpload.FaultTests/Jellyfin.Plugin.MediaUpload.FaultTests.csproj" />
+</Solution>

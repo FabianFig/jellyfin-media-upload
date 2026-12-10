@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Media Upload</title>
+</head>
+<body>
+  <div id="MediaUploadPage"
+       data-role="page"
+       class="page type-interior mediaUploadPage"
+       data-require="emby-input,emby-select,emby-button,emby-checkbox"
+       data-controller="__plugin/MediaUpload/upload.js">
+    <style>
+      .mediaUploadPage .content-primary {
+        max-width: 56rem;
+      }
+
+      .mu-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .mu-header h1 {
+        margin: 0;
+      }
+
+      .mu-settings-link {
+        color: inherit;
+        opacity: 0.78;
+        text-decoration: none;
+        font-size: 0.92rem;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        border-radius: 4px;
+        padding: 0.35rem 0.75rem;
+      }
+
+      .mu-settings-link:hover {
+        opacity: 1;
+        border-color: var(--theme-primary-color, #00a4dc);
+      }
+
+      .mu-section {
+        margin-bottom: 1.35rem;
+      }
+
+      .mu-dropzone {
+        border: 2px dashed rgba(128, 128, 128, 0.45);
+        border-radius: 6px;
+        padding: 1.6rem 1rem;
+        text-align: center;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+        cursor: pointer;
+      }
+
+      .mu-dropzone.mu-dragover {
+        border-color: var(--theme-primary-color, #00a4dc);
+        background-color: rgba(0, 164, 220, 0.08);
+      }
+
+      .mu-dropzone-actions {
+        display: flex;
+        justify-content: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+        margin-top: 0.85rem;
+      }
+
+      .mu-btn-secondary {
+        background: transparent;
+        color: inherit;
+        border: 1px solid rgba(128, 128, 128, 0.45);
+        border-radius: 4px;
+        padding: 0.55rem 1rem;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .mu-btn-secondary:hover:not(:disabled) {
+        border-color: var(--theme-primary-color, #00a4dc);
+      }
+
+      .mu-btn-secondary:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .mu-btn-danger {
+        border-color: rgba(229, 115, 115, 0.65);
+        color: #ff8a80;
+      }
+
+      .mu-preview-path {
+        padding: 0.65rem 0.85rem;
+        border-radius: 4px;
+        background: rgba(128, 128, 128, 0.12);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9rem;
+        word-break: break-word;
+        margin-bottom: 1rem;
+      }
+
+      .mu-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+
+      @media (max-width: 720px) {
+        .mu-grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .mu-sub-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin-top: 0.5rem;
+      }
+
+      .mu-sub-row {
+        border: 1px solid rgba(128, 128, 128, 0.28);
+        border-radius: 4px;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .mu-sub-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .mu-sub-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .mu-sub-controls select,
+      .mu-sub-controls input[type="text"] {
+        min-height: 2.1rem;
+        background: rgba(0, 0, 0, 0.25);
+        color: inherit;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 4px;
+        padding: 0.25rem 0.5rem;
+        font: inherit;
+      }
+
+      .mu-flag-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+
+      .mu-mono-sm {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.85rem;
+        opacity: 0.85;
+        word-break: break-word;
+      }
+
+      .mu-banner {
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        border-radius: 4px;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .mu-banner-error {
+        border-color: rgba(229, 115, 115, 0.75);
+        background: rgba(229, 115, 115, 0.12);
+      }
+
+      .mu-banner-success {
+        border-color: rgba(102, 187, 106, 0.75);
+        background: rgba(102, 187, 106, 0.12);
+      }
+
+      .mu-banner-warn {
+        border-color: rgba(255, 183, 77, 0.75);
+        background: rgba(255, 183, 77, 0.12);
+      }
+
+      .mu-progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 4px;
+        background: rgba(128, 128, 128, 0.28);
+        overflow: hidden;
+        margin: 0.45rem 0;
+      }
+
+      .mu-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--theme-primary-color, #00a4dc);
+        transition: width 0.12s linear;
+      }
+
+      .mu-progress-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        opacity: 0.88;
+      }
+
+      .mu-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 1rem;
+      }
+
+      .mu-resume-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding-top: 0.5rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid rgba(128, 128, 128, 0.25);
+      }
+
+      .mu-hidden {
+        display: none !important;
+      }
+    </style>
+
+    <div data-role="content">
+      <div class="content-primary">
+        <div class="mu-header">
+          <h1>Media Upload</h1>
+          <a id="muSettingsLink" class="mu-settings-link" href="#/configurationpage?name=MediaUploadSettings">Settings</a>
+        </div>
+
+        <div id="muResumeSection" class="mu-banner mu-hidden">
+          <strong>Incomplete uploads available to resume</strong>
+          <div id="muResumeList"></div>
+          <input id="muResumeFileInput" type="file" multiple class="mu-hidden" />
+        </div>
+
+        <div id="muStatusBanner" role="status" aria-live="polite" class="mu-banner mu-hidden" role="status" aria-live="polite"></div>
+
+        <div class="mu-section">
+          <div class="selectContainer">
+            <label class="selectLabel" for="muDestinationSelect">Destination library</label>
+            <select is="emby-select" id="muDestinationSelect" class="emby-select-withcolor emby-select"></select>
+            <div id="muDestinationHint" class="fieldDescription"></div>
+          </div>
+        </div>
+
+        <div class="mu-section">
+          <div id="muDropZone" class="mu-dropzone" tabindex="0" role="button" aria-label="Select movie and subtitle files">
+            <div id="muDropLabel">Drop a movie file and optional subtitles here</div>
+            <div class="mu-dropzone-actions">
+              <button id="muPickAllBtn" type="button" is="emby-button" class="raised emby-button">
+                <span>Select Files</span>
+              </button>
+              <button id="muAddSubBtn" type="button" class="mu-btn-secondary mu-hidden">
+                Add Subtitles
+              </button>
+              <button id="muClearBtn" type="button" class="mu-btn-secondary mu-hidden">
+                Clear
+              </button>
+            </div>
+            <input id="muFileInput" type="file" multiple class="mu-hidden" />
+            <input id="muSubInput" type="file" multiple class="mu-hidden" />
+          </div>
+        </div>
+
+        <div id="muReviewSection" class="mu-section mu-hidden">
+          <div class="mu-preview-path" id="muDestinationPreview"></div>
+
+          <div class="mu-grid-2">
+            <div class="inputContainer">
+              <label class="inputLabel" for="muFolderInput">Movie folder</label>
+              <input is="emby-input" id="muFolderInput" type="text" autocomplete="off" />
+            </div>
+
+            <div class="inputContainer">
+              <label class="inputLabel" for="muVideoNameInput">Video filename</label>
+              <input is="emby-input" id="muVideoNameInput" type="text" autocomplete="off" />
+            </div>
+          </div>
+
+          <label class="checkboxContainer" style="margin-top: 0.25rem;">
+            <input is="emby-checkbox" type="checkbox" id="muNormalizeVideoCheckbox" />
+            <span>Normalize video filename to Title (Year)</span>
+          </label>
+
+          <div id="muSubtitlesWrap" class="mu-section mu-hidden" style="margin-top: 1rem;">
+            <label class="inputLabel">Accompanying subtitles</label>
+            <div id="muSubtitlesList" class="mu-sub-list"></div>
+          </div>
+
+          <div id="muPlanErrors" class="mu-banner mu-banner-error mu-hidden"></div>
+
+          <div class="mu-actions">
+            <button id="muStartUploadBtn" type="button" is="emby-button" class="raised button-submit emby-button" disabled>
+              <span>Start Upload</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="muProgressSection" class="mu-section mu-banner mu-hidden">
+          <div class="mu-progress-meta">
+            <strong id="muOverallState">Preparing...</strong>
+            <span id="muSpeedEta"></span>
+          </div>
+          <div class="mu-progress-track">
+            <div id="muOverallBar" role="progressbar" aria-label="Overall upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="mu-progress-fill"></div>
+          </div>
+          <div class="mu-progress-meta" style="margin-bottom: 0.75rem;">
+            <span id="muOverallBytes">0 / 0</span>
+            <span id="muOverallPct">0%</span>
+          </div>
+
+          <div class="mu-mono-sm" id="muCurrentFileName"></div>
+          <div class="mu-progress-track">
+            <div id="muCurrentFileBar" role="progressbar" aria-label="Current file upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="mu-progress-fill"></div>
+          </div>
+          <div class="mu-progress-meta">
+            <span id="muCurrentFileBytes">0 / 0</span>
+            <span id="muCurrentFilePct">0%</span>
+          </div>
+
+          <div class="mu-actions">
+            <button id="muPauseBtn" type="button" class="mu-btn-secondary">Pause</button>
+            <button id="muResumeBtn" type="button" is="emby-button" class="raised button-submit emby-button mu-hidden">
+              <span>Resume</span>
+            </button>
+            <button id="muCancelBtn" type="button" class="mu-btn-secondary mu-btn-danger">Cancel Upload</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

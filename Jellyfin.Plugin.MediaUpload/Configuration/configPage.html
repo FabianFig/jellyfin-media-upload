@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Media Upload Settings</title>
+</head>
+<body>
+  <div id="MediaUploadSettingsPage"
+       data-role="page"
+       class="page type-interior pluginConfigurationPage"
+       data-require="emby-input,emby-button,emby-checkbox"
+       data-controller="__plugin/MediaUpload/config.js">
+    <style>
+      .mu-cfg-wrap {
+        max-width: 52rem;
+      }
+
+      .mu-cfg-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .mu-cfg-header h1 {
+        margin: 0;
+      }
+
+      .mu-cfg-back {
+        color: inherit;
+        opacity: 0.85;
+        text-decoration: none;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        border-radius: 4px;
+        padding: 0.35rem 0.75rem;
+      }
+
+      .mu-loc-list {
+        border: 1px solid rgba(128, 128, 128, 0.28);
+        border-radius: 4px;
+        margin: 0.5rem 0 1.25rem;
+      }
+
+      .mu-loc-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.65rem 0.85rem;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+        flex-wrap: wrap;
+      }
+
+      .mu-loc-row:last-child {
+        border-bottom: none;
+      }
+
+      .mu-loc-label {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        cursor: pointer;
+      }
+
+      .mu-loc-path {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.84rem;
+        opacity: 0.8;
+        word-break: break-all;
+      }
+
+      .mu-loc-status {
+        font-size: 0.84rem;
+        opacity: 0.85;
+      }
+
+      .mu-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+
+      @media (max-width: 720px) {
+        .mu-grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <div data-role="content">
+      <div class="content-primary mu-cfg-wrap">
+        <div class="mu-cfg-header">
+          <h1>Media Upload Settings</h1>
+          <a class="mu-cfg-back" href="#/configurationpage?name=MediaUpload">Open Media Upload</a>
+        </div>
+
+        <form id="MediaUploadSettingsForm">
+          <div class="inputContainer">
+            <label class="inputLabel">Allowed movie library destinations</label>
+            <div id="muLocationsList" class="mu-loc-list"></div>
+          </div>
+
+          <div class="mu-grid-2">
+            <div class="inputContainer">
+              <label class="inputLabel" for="cfgChunkSizeMiB">Chunk size (MiB, 4–64)</label>
+              <input is="emby-input" id="cfgChunkSizeMiB" type="number" min="4" max="64" />
+            </div>
+
+            <div class="inputContainer">
+              <label class="inputLabel" for="cfgMaxUploadSizeGiB">Max single file size (GiB, 0 = unlimited)</label>
+              <input is="emby-input" id="cfgMaxUploadSizeGiB" type="number" min="0" />
+            </div>
+
+            <div class="inputContainer">
+              <label class="inputLabel" for="cfgReserveGiB">Minimum free disk reserve (GiB)</label>
+              <input is="emby-input" id="cfgReserveGiB" type="number" min="0" />
+            </div>
+
+            <div class="inputContainer">
+              <label class="inputLabel" for="cfgSessionTtlHours">Abandoned session TTL (hours)</label>
+              <input is="emby-input" id="cfgSessionTtlHours" type="number" min="1" max="720" />
+            </div>
+
+            <div class="inputContainer">
+              <label class="inputLabel" for="cfgMaxConcurrent">Max concurrent sessions</label>
+              <input is="emby-input" id="cfgMaxConcurrent" type="number" min="1" max="16" />
+            </div>
+          </div>
+
+          <div class="inputContainer">
+            <label class="inputLabel" for="cfgVideoExts">Allowed video extensions</label>
+            <input is="emby-input" id="cfgVideoExts" type="text" />
+          </div>
+
+          <div class="inputContainer">
+            <label class="inputLabel" for="cfgSubExts">Allowed subtitle extensions</label>
+            <input is="emby-input" id="cfgSubExts" type="text" />
+          </div>
+
+          <label class="checkboxContainer">
+            <input is="emby-checkbox" id="cfgNormalizeDefault" type="checkbox" />
+            <span>Normalize video filenames to Title (Year) by default</span>
+          </label>
+
+          <label class="checkboxContainer">
+            <input is="emby-checkbox" id="cfgTargetedRefresh" type="checkbox" />
+            <span>Trigger targeted Jellyfin library refresh after finalisation</span>
+          </label>
+
+          <div style="margin-top: 1.25rem;">
+            <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+              <span>Save</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

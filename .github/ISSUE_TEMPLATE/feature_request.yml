@@ -1,0 +1,13 @@
+name: Feature request
+description: Propose a change within the movie and subtitle upload workflow.
+body:
+  - type: textarea
+    attributes:
+      label: Problem
+      description: Describe the task that is difficult with the current plugin.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed behaviour
+      description: Include relevant constraints and alternatives you have tried.

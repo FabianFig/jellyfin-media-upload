@@ -1,0 +1,26 @@
+Copyright (C) 2026 Fabian Figueroa
+
+Media Upload for Jellyfin
+SPDX-License-Identifier: GPL-3.0-only
+
+This repository is distributed under GPL version 3 only; see LICENSE.
+Jellyfin API references are provided by Jellyfin.Controller and Jellyfin.Model
+12.4.0, part of Jellyfin (https://github.com/jellyfin/jellyfin), GPL-2.0-or-later.
+They are build references and are not redistributed in this plugin ZIP.
+Microsoft ASP.NET/.NET runtime assemblies are supplied by the host.
+
+The embedded JavaScript SHA-256 implementation is repository-authored from the
+SHA-256 algorithm; no third-party JavaScript hashing implementation is bundled.
+Playwright, xUnit, analyzers and Microsoft.NET.Test.Sdk are development-only
+packages and are not included in the plugin distribution. Their package metadata
+and licenses remain available in the corresponding NuGet/npm packages.
+The ZIP includes this notice and the full GPL-3.0 license. Corresponding source
+must accompany any downstream distribution or be offered as required by GPL.
+
+The initial design reviewed these reference projects:
+- jellyfin/jellyfin-plugin-template (Jellyfin plugin layout and build conventions)
+- jokroese/jellyfin-upload-inbox (chunked upload lifecycle)
+- dtronicsuk/Jellyfin-Media_Manager (filesystem guard patterns)
+- Snowphey/JellyfinMediaUploader (same-filesystem staging and subtitle pairing)
+Project URLs are https://github.com/ followed by the names above.
+These references are not dependencies and their binaries are not bundled.

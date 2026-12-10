@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="288" viewBox="0 0 512 288" role="img" aria-label="Film strip with an upload arrow">
+  <rect width="512" height="288" rx="20" fill="#151820"/>
+  <rect x="142" y="62" width="228" height="170" rx="16" fill="#a65cc5"/>
+  <path d="M158 78h22v18h-22zm0 38h22v18h-22zm0 38h22v18h-22zm0 38h22v18h-22zm174-114h22v18h-22zm0 38h22v18h-22zm0 38h22v18h-22zm0 38h22v18h-22z" fill="#151820"/>
+  <rect x="196" y="78" width="120" height="138" rx="8" fill="#252b39"/>
+  <path d="m256 98-44 44h28v48h32v-48h28z" fill="#00a4dc"/>
+</svg>

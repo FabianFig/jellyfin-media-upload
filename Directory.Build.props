@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.1.0.0</Version>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
+    <FileVersion>$(Version)</FileVersion>
+    <TargetAbi>12.4.0.0</TargetAbi>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

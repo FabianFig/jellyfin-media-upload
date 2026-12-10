@@ -1,0 +1,18 @@
+---
+name: "Media Upload"
+guid: "c4f8a2d1-9e3b-4c6f-a712-8b3d5e91f042"
+framework: "net10.0"
+owner: "Fabian Figueroa"
+overview: "Upload a movie and accompanying subtitle files directly into approved Jellyfin movie libraries."
+description: >
+  Native Jellyfin administrator plugin for uploading single movies with zero or more
+  accompanying subtitle files over resumable chunked HTTP requests, with same-mount staging,
+  atomic finalisation, collision detection, and targeted library indexing.
+category: "General"
+artifacts:
+  - "Jellyfin.Plugin.MediaUpload.dll"
+changelog: >
+  Version and target ABI are derived from Directory.Build.props targeting Jellyfin 12.4.0 (.NET 10):
+  resumable chunked streaming up to 100 GiB, multi-subtitle language/flag detection,
+  explicit allowlisted movie destinations, symlink/traversal guards, same-mount atomic commit,
+  and native Dashboard UI.

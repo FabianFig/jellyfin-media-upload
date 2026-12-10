@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "c4f8a2d1-9e3b-4c6f-a712-8b3d5e91f042",
+    "name": "Media Upload",
+    "owner": "Fabian Figueroa",
+    "category": "General",
+    "overview": "Upload movies and subtitles through the Jellyfin web interface.",
+    "description": "Upload one movie and accompanying subtitles from the administrator dashboard. Transfers can resume after interruption and use SHA-256 verification. Administrators explicitly authorise private library destinations. Verified with Jellyfin 12.4.0 on Linux using ext4 and XFS.",
+    "imageUrl": "https://raw.githubusercontent.com/FabianFig/jellyfin-media-upload/main/assets/catalogue.png",
+    "versions": [
+      {
+        "version": "1.1.0.0",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/FabianFig/jellyfin-media-upload/releases/download/v1.1.0.0/MediaUpload_1.1.0.0.zip",
+        "checksum": "8ada913aeab66510af0fc2e52ba274a3",
+        "timestamp": "2026-12-09T21:08:39+00:00",
+        "changelog": "Resumable movie/subtitle uploads, full-file SHA-256 verification, recoverable finalisation and explicit administrator destination authorisation. Linux with local ext4 and XFS."
+      }
+    ]
+  }
+]

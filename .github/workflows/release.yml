@@ -1,0 +1,58 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact four-part version in Directory.Build.props and existing vVERSION tag
+        required: true
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate release identity
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, xml.etree.ElementTree as E
+          version = E.parse('Directory.Build.props').findtext('.//Version')
+          supplied = os.environ['INPUT_VERSION'] if os.environ['EVENT_NAME'] == 'workflow_dispatch' else os.environ['GITHUB_REF_NAME'].removeprefix('v')
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+', supplied) and supplied == version
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse', 'v'+version+'^{commit}') == git('rev-parse','HEAD')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('RELEASE_TAG=v'+version+'\n')
+              f.write('SOURCE_URL=https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/releases/download/v'+version+'/MediaUpload_'+version+'.zip\n')
+          PY
+      - name: Install browser
+        run: |
+          npm install --prefix .test-artifacts/live/pw --no-save playwright-core@1.58.2
+          node .test-artifacts/live/pw/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Obtain retained release asset
+        if: inputs.version == '1.1.0.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .test-artifacts/approved
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'MediaUpload_1.1.0.0.zip' --dir .test-artifacts/approved
+          python3 scripts/verify-provenance.py
+      - name: Full release gates and candidate
+        run: |
+          scripts/verify-release.sh
+          scripts/package-release.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: reviewed-release-candidate
+          path: |
+            dist/*/
+            .test-artifacts/gates.json
+# Release assets are reviewed and published separately after these gates pass.
