@@ -23,7 +23,7 @@ For manual installation, download `MediaUpload_1.1.0.0.zip` and its SHA-256 file
 sha256sum -c MediaUpload_1.1.0.0.zip.sha256
 ```
 
-If 1.1.0.0 is already installed, add the repository without reinstalling it. The catalogue identifies the plugin by its existing GUID. Repository registration does not grant access to upload destinations.
+If 1.1.0.0 is already installed, add the repository without reinstalling it. The catalogue identifies the plugin by its existing GUID. Reopen its details from the Plugins page to refresh catalogue information. No restart is needed for repository registration. It does not grant access to upload destinations.
 
 ## Storage
 
