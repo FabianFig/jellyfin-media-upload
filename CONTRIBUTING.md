@@ -13,3 +13,5 @@ Documentation uses British English. Keep instructions direct and preserve API na
 `Directory.Build.props` is the version and target-ABI source. Functional or embedded-resource changes need a new four-part version and the relevant regression checks. A release tag must match that version and point to the verified source commit.
 
 Version 1.1.0.0 retains an existing verified ZIP. Do not rebuild or replace that release asset under the same version. Its public manifest, artwork and documentation may be maintained separately. Packaging verifies its fixed checksum and unchanged implementation files; future versions use the build path after the full release gates pass.
+
+Open a pull request and wait for the required `verify` check before merging. The [maintenance guide](docs/maintenance.md) describes upgrade checks, compatibility verification and draft release preparation.

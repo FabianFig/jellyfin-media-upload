@@ -105,9 +105,11 @@ scripts/verify-release.sh
 scripts/run-xfs-tests.sh
 ```
 
-Run verification from a clean commit. It builds Release with warnings as errors, runs unit and process-kill recovery tests, starts disposable Jellyfin/Nginx containers, transfers 4.20 GiB and runs browser tests. The XFS suite needs `mkfs.xfs` and a privileged disposable container to mount its image. Test passwords are generated for each run; test data stays under `.test-artifacts/`. Do not run concurrent integration suites on the same checkout.
+Run verification from a clean commit. It builds Release with warnings as errors, runs unit, process-kill recovery and upgrade tests, starts disposable Jellyfin/Nginx containers, transfers 4.20 GiB and runs browser tests. The XFS suite needs `mkfs.xfs` and a privileged disposable container to mount its image. Test passwords are generated for each run; test data stays under `.test-artifacts/`. Do not run concurrent integration suites on the same checkout.
 
 For shorter iteration, use `RUN_LARGE=0 scripts/run-integration-tests.sh`. This does not satisfy release gates. See [CONTRIBUTING.md](CONTRIBUTING.md) for release changes and [source provenance](docs/provenance.md) for the retained 1.1.0.0 binary.
+
+See [maintenance](docs/maintenance.md) for upgrade verification, receipt capacity, backups and compatibility checks.
 
 ## Licence
 

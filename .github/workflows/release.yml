@@ -60,4 +60,5 @@ jobs:
           path: |
             dist/*/
             .test-artifacts/gates.json
+            .test-artifacts/upgrade/result.json
 # Release assets are reviewed and published separately after these gates pass.
