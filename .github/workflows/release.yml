@@ -6,7 +6,8 @@ on:
         description: Exact four-part version in Directory.Build.props and existing vVERSION tag
         required: true
 permissions:
-  contents: read
+  # GitHub requires push access to read assets from a draft release.
+  contents: write
 jobs:
   release:
     runs-on: ubuntu-24.04
@@ -33,6 +34,10 @@ jobs:
               f.write('RELEASE_TAG=v'+version+'\n')
               f.write('SOURCE_URL=https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/releases/download/v'+version+'/MediaUpload_'+version+'.zip\n')
           PY
+      - name: Install media fixture dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
       - name: Install browser
         run: |
           npm install --prefix .test-artifacts/live/pw --no-save playwright-core@1.58.2
