@@ -29,7 +29,7 @@ if git('status', '--porcelain'):
     raise SystemExit('Packaging requires a clean committed tree')
 commit = git('rev-parse', 'HEAD')
 gates = json.loads((ROOT / '.test-artifacts/gates.json').read_text())
-if gates != {'commit': commit, 'unit': True, 'fault': True, 'integration': True, 'browser': True, 'large': True}:
+if gates != {'commit': commit, 'unit': True, 'fault': True, 'upgrade': True, 'integration': True, 'browser': True, 'large': True}:
     raise SystemExit('Missing complete verification gates for this exact commit')
 name = f'MediaUpload_{version}.zip'
 url = os.environ.get('SOURCE_URL', f'https://github.com/FabianFig/jellyfin-media-upload/releases/download/v{version}/{name}')

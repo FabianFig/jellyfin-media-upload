@@ -31,3 +31,4 @@ jobs:
           name: media-upload-candidate
           path: |
             .test-artifacts/gates.json
+            .test-artifacts/upgrade/result.json
